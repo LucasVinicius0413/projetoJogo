@@ -1,14 +1,21 @@
 package BackEnd;
 
+import com.google.gson.annotations.Expose;
+
 /*Atua como uma superclasse abstrata responsável por consolidar e padronizar os atributos e comportamentos
 comuns de identificação e segurança de todos os usuários do sistema, tais como login, senha, e-mail e o status
  de ativação da conta, além de prover métodos lógicos para igualdade e representação textual.
 */
 
 public abstract class Usuario {
+
+	@Expose
     private String login;
+	@Expose
     private String senha;
+	@Expose
     private String email;
+	
     private boolean ativo; // true para ativo, false para inativo
 
     public Usuario(String login, String senha, String email) {

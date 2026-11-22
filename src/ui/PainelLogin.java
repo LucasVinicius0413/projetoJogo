@@ -2,16 +2,22 @@ package ui;
 
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
 public class PainelLogin extends JPanel {
+	
+	private TelaPadrao tela;
+	
 	public PainelLogin(TelaPadrao tela) {
+		
+		this.tela = tela;
 		setSize(500,600);
 		setLocation(470,245);
 		setBorder(BorderFactory.createLineBorder(Color.BLACK, 5));
 		setLayout(null);	
-		add(botaoVisibilidadeSenha());
 		add(nomeLabel());
 		add(botaoLogar());
 		add(botaoCadastro());
@@ -21,8 +27,12 @@ public class PainelLogin extends JPanel {
 		add(labelSenha());
 		add(botaoEsqueci());
 		
+		
 
 	}
+	
+	// criação dos pedaços da UI, separado para facilitar mudar individualmente
+	
 	private JLabel nomeLabel() {
 		JLabel nomeLogin = new JLabel("Login");
 		nomeLogin.setBounds(200, 10, 300, 200);
@@ -32,16 +42,18 @@ public class PainelLogin extends JPanel {
 	private JButton botaoLogar() {
 		JButton botaoLogar = new JButton("Logar");
 		botaoLogar.setFont(new Font("Arial", Font.PLAIN, 20));
-		botaoLogar.setSize(150, 50);
-		botaoLogar.setLocation(275,500);
+		botaoLogar.setSize(400, 50);
+		botaoLogar.setLocation(50,425);
 		botaoLogar.setVisible(true);
 		return botaoLogar;
 	}
 	private JButton botaoCadastro() {
 		JButton botaoCadastro = new JButton("Cadastrar");
+		OuvinteBotaoCadastro ouvinte = new OuvinteBotaoCadastro();
+		botaoCadastro.addActionListener(ouvinte);
 		botaoCadastro.setFont(new Font("Arial", Font.PLAIN, 20));
-		botaoCadastro.setSize(150, 50);
-		botaoCadastro.setLocation(75,500);
+		botaoCadastro.setSize(150, 35);
+		botaoCadastro.setLocation(175,500);
 		botaoCadastro.setVisible(true);
 		return botaoCadastro;
 	}
@@ -55,7 +67,7 @@ public class PainelLogin extends JPanel {
 	}
 	
 	private JLabel labelUsuario() {
-		JLabel usuario = new JLabel("Usuário:");
+		JLabel usuario = new JLabel("Email:");
 		
 		usuario.setBounds(50,85, 300, 200);
 		usuario.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -88,18 +100,28 @@ public class PainelLogin extends JPanel {
 		botao.setFocusPainted(false);
 		botao.setContentAreaFilled(false);
 		botao.setLocation(330, 260);
-		
+		OuvinteBotaoEsqueci ouvinte = new OuvinteBotaoEsqueci();
+		botao.addActionListener(ouvinte);
 		botao.setVisible(true);
 		return botao;
 	}
-	private JButton botaoVisibilidadeSenha() {
-		JButton botao = new JButton();
-		
-		botao.setSize(30, 30);
-		botao.setLocation(400, 300);
-		botao.setVisible(true);
-		
-		
-		return botao;
+	
+	//hora dos quarenta ouvintes
+	
+	private class OuvinteBotaoCadastro implements ActionListener{
+		public void actionPerformed(ActionEvent e) {
+			setVisible(false);
+			tela.visibilidadeRecuperacao(false);
+			tela.visibilidadeCadastro(true);		
+		}
 	}
+	private class OuvinteBotaoEsqueci implements ActionListener{
+		public void actionPerformed(ActionEvent e) {
+			setVisible(false);
+			tela.visibilidadeCadastro(false);	
+			tela.visibilidadeRecuperacao(true);		
+		}
+	}
+	
+
 }

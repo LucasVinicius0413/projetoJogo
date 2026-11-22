@@ -9,7 +9,10 @@ package BackEnd;
 import java.util.HashSet;
 import java.util.Set;
 
+
+
 public class Jogador extends Usuario {
+	
     private int pontosSolo;
     private int pontosCompetitivo;
     private Set<String> palavrasVistas; // Usar para comparar com as palavraas disponiveis para não haver repetição

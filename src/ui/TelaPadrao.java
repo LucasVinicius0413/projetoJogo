@@ -2,6 +2,8 @@ package ui;
 
 import javax.swing.ImageIcon;
 
+import BackEnd.PersistenciaCadastro;
+
 import java.awt.Color;
 import java.awt.Font;
 
@@ -12,11 +14,23 @@ import javax.swing.*;
 public class TelaPadrao extends JFrame {
 	
 	private ImageIcon icone;
+	private PainelLogin painelL;
+	private PainelCadastro painelC;
+	private PainelRecuperacao painelR;
+	
 	public TelaPadrao(String titulo) {
+		
+		painelL = new PainelLogin(this);
+		painelC = new PainelCadastro(this);
+		painelR = new PainelRecuperacao(this);
+		
 		this.icone = new ImageIcon("forca.png");
 		setLayout(null);
 		configurar(titulo);
 		titulo();
+		adicionarPaineis();
+		setVisible(true);
+		
 		
 	}
 	
@@ -40,19 +54,27 @@ public class TelaPadrao extends JFrame {
 		titulo.setBounds(450,10,600,200);
 		titulo.setVisible(true);
 		add(titulo);
-		
-		
+	}
+	public void adicionarPaineis() {
+		add(painelL);
+		add(painelC);
+		add(painelR);
 	}
 	
+	public void visibilidadeLogin(boolean t) {
+		painelL.setVisible(t);
+	}
+	public void visibilidadeCadastro(boolean t) {
+		painelC.setVisible(t);
+	}
+	public void visibilidadeRecuperacao(boolean t) {
+		painelR.setVisible(t);
+	}
 	
 	public static void main(String[] args) {
-		
-		TelaPadrao telafoda = new TelaPadrao("Forca games");
-		telafoda.setVisible(true);
-		PainelLogin painel = new PainelLogin(telafoda);
-		telafoda.add(painel);
-		painel.setVisible(true);
-		
+		PersistenciaCadastro.Inicializar();
+		TelaPadrao tela = new TelaPadrao("Forca Games");
+
 	}
 
 }
