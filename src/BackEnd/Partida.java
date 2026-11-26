@@ -15,7 +15,7 @@ public abstract class Partida {
     private String tipoPartida; // "SOLO" ou "COMPETITIVA"
     private List<String> palavrasUtilizadas;
     private String resultado;
-    private List<String> logsPalpites;
+    private List<String> logsPalpites; //Anota em ordem cronológica cada tentativa feita durante o jogo.
 
     public Partida(String tipoPartida) {
         this.dataHora = LocalDateTime.now();
