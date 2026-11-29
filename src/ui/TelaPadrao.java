@@ -56,6 +56,8 @@ public class TelaPadrao extends JFrame {
 		add(titulo);
 	}
 	public void adicionarPaineis() {
+		// esse painelmenu aqui foi só pra ver a tela
+		//add(new PainelMenu(this));
 		add(painelL);
 		add(painelC);
 		add(painelR);
