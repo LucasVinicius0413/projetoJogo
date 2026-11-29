@@ -7,12 +7,15 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
-import BackEnd.Jogador;
-import BackEnd.PersistenciaCadastro;
+import BackEnd.*;
 
 public class PainelLogin extends JPanel {
 	
 	private TelaPadrao tela;
+	private JButton botaoLogin;
+	private JTextField campoUsuario;
+	private JPasswordField campoSenha;
+	private JLabel loginInvalido;
 	
 	public PainelLogin(TelaPadrao tela) {
 		
@@ -22,14 +25,18 @@ public class PainelLogin extends JPanel {
 		setBorder(BorderFactory.createLineBorder(Color.BLACK, 5));
 		setLayout(null);	
 		add(nomeLabel());
-		add(botaoLogar());
+		botaoLogin = botaoLogar();
+		add(botaoLogin);
 		add(botaoCadastro());
-		add(campoUsuario());
-		add(campoSenha());
+		campoUsuario = campoUsuario();
+		add(campoUsuario);
+		campoSenha = campoSenha();
+		add(campoSenha);
 		add(labelUsuario());
 		add(labelSenha());
 		add(botaoEsqueci());
-		
+		loginInvalido = loginInvalido();
+		add(loginInvalido);
 		
 
 	}
@@ -43,11 +50,13 @@ public class PainelLogin extends JPanel {
 		return nomeLogin;
 	}
 	private JButton botaoLogar() {
-		JButton botaoLogar = new JButton("Logar");
+		JButton botaoLogar = new JButton("Login");
 		botaoLogar.setFont(new Font("Arial", Font.PLAIN, 20));
 		botaoLogar.setSize(400, 50);
 		botaoLogar.setLocation(50,425);
 		botaoLogar.setVisible(true);
+		OuvinteBotaoLogin ouvinte = new OuvinteBotaoLogin();
+		botaoLogar.addActionListener(ouvinte);
 		return botaoLogar;
 	}
 	private JButton botaoCadastro() {
@@ -70,7 +79,7 @@ public class PainelLogin extends JPanel {
 	}
 	
 	private JLabel labelUsuario() {
-		JLabel usuario = new JLabel("Email:");
+		JLabel usuario = new JLabel("Usuario:");
 		
 		usuario.setBounds(50,85, 300, 200);
 		usuario.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -108,6 +117,12 @@ public class PainelLogin extends JPanel {
 		botao.setVisible(true);
 		return botao;
 	}
+	private JLabel loginInvalido() {
+		JLabel texto = new JLabel("Senha ou usuario Invalidos");
+		texto.setBounds(250, 50, 200, 200);
+		texto.setVisible(false);
+		return texto;
+	}
 	
 	//hora dos quarenta ouvintes
 	
@@ -125,4 +140,20 @@ public class PainelLogin extends JPanel {
 			tela.visibilidadeRecuperacao(true);		
 		}
 	}
+	private class OuvinteBotaoLogin implements ActionListener{
+		public void actionPerformed(ActionEvent e) {
+			{
+				loginInvalido.setVisible(false);
+				try {
+					Jogador conta = (Jogador) PersistenciaCadastro.getConta(campoUsuario.getText(), String.valueOf(campoSenha.getPassword()));
+					PersistenciaCadastro.setContaLogada(conta);
+				}catch(Exception ex) {
+					loginInvalido.setVisible(true);
+					ex.printStackTrace();
+				}
+			}
+		}
+	}
+	
+
 }
