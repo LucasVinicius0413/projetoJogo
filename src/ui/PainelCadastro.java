@@ -7,7 +7,8 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 
 import BackEnd.*;
-
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class PainelCadastro extends JPanel{
 	
@@ -15,6 +16,9 @@ public class PainelCadastro extends JPanel{
 	private JTextField jtextUsuario;
 	private JTextField jtextEmail;
 	private JPasswordField jpassSenha;
+	private JLabel erroVazio;
+	private JLabel emailInvalido;
+	private Pattern padraoEmail = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}");
 	
 	public PainelCadastro(TelaPadrao tela) {
 		
@@ -36,7 +40,11 @@ public class PainelCadastro extends JPanel{
 		add(jpassSenha);
 		add(labelEmail());
 		add(nomeLabel());
-	}
+		erroVazio = erroVazio();
+		add(erroVazio);
+		emailInvalido = erroEmailInvalido();
+		add(emailInvalido);
+		}
 	
 	private JButton botaoCancelar() {
 		JButton botaoCancelar = new JButton("Cancelar");
@@ -114,7 +122,18 @@ public class PainelCadastro extends JPanel{
 		nomeLogin.setFont(new Font("Arial", Font.PLAIN, 40));
 		return nomeLogin;
 	}
-	
+	private JLabel erroVazio(){
+		JLabel erroVazio = new JLabel("Não deixar nenhum campo vazio");
+		erroVazio.setBounds(250, 50, 200, 200);
+		erroVazio.setVisible(false);
+		return erroVazio;
+	}
+	private JLabel erroEmailInvalido() {
+		JLabel emailInvalido = new JLabel("Email invalido");
+		emailInvalido.setBounds(250, 50, 200, 200);
+		emailInvalido.setVisible(false);
+		return emailInvalido;
+	}
 	
 	private class OuvinteCancelar implements ActionListener{
 		public void actionPerformed(ActionEvent e) {
@@ -125,12 +144,17 @@ public class PainelCadastro extends JPanel{
 	}
 	
 	private class OuvinteCadastro implements ActionListener{
-		public void actionPerformed(ActionEvent e) {
+		public void actionPerformed(ActionEvent e)  {
+			erroVazio.setVisible(false);
+			emailInvalido.setVisible(false);
+			Matcher mat = padraoEmail.matcher(jtextEmail.getText());
+			
 			if (jtextUsuario.getText().isEmpty() ||  jtextEmail.getText().isEmpty() ||  jpassSenha.getPassword().length == 0) {
+				erroVazio.setVisible(true);
 				
-			}
-			else {
-				Jogador usuario = new Jogador(jtextUsuario.getText(), jtextEmail.getText(),String.valueOf(jpassSenha.getPassword()));
+			}else{
+	            
+				Jogador usuario = new Jogador( jtextEmail.getText(),String.valueOf(jpassSenha.getPassword()),jtextUsuario.getText());
 				PersistenciaCadastro.Cadastrar(usuario);
 				setVisible(false);
 				tela.visibilidadeLogin(true);
@@ -138,8 +162,8 @@ public class PainelCadastro extends JPanel{
 				jtextUsuario.setText("");
 				jtextEmail.setText("");
 				jpassSenha.setText("");
+				
 			}
-
 		}
 	}
 }

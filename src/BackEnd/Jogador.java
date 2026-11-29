@@ -9,15 +9,22 @@ package BackEnd;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.google.gson.annotations.Expose;
+
 
 
 public class Jogador extends Usuario {
 	
     private int pontosSolo;
     private int pontosCompetitivo;
+    @Expose
     private Set<String> palavrasVistas; // Usar para comparar com as palavraas disponiveis para não haver repetição
     									//HashSet é uma lista que não permite palavras duplicadas, no geral, sua manipulação é bem parecida com ArrayList
 
+    public Jogador() {
+    	super();
+    }
+    
     public Jogador(String login, String senha, String email) {
         super(login, senha, email);
         this.pontosSolo = 0;
@@ -53,6 +60,7 @@ public class Jogador extends Usuario {
     public void registrarPalavraVista(String palavra) {
         palavrasVistas.add(palavra.toLowerCase());
     }
+    
 
     @Override
     public String toString() {
