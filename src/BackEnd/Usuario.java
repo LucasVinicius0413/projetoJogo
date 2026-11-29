@@ -9,11 +9,11 @@ comuns de identificação e segurança de todos os usuários do sistema, tais co
 
 public abstract class Usuario {
 
-	@Expose
+
     private String login;
-	@Expose
+
     private String senha;
-	@Expose
+
     private String email;
 	
     private boolean ativo; // true para ativo, false para inativo

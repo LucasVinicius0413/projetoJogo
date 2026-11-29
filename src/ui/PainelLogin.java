@@ -7,6 +7,9 @@ import java.awt.event.ActionListener;
 
 import javax.swing.*;
 
+import BackEnd.Jogador;
+import BackEnd.PersistenciaCadastro;
+
 public class PainelLogin extends JPanel {
 	
 	private TelaPadrao tela;
@@ -122,6 +125,4 @@ public class PainelLogin extends JPanel {
 			tela.visibilidadeRecuperacao(true);		
 		}
 	}
-	
-
 }

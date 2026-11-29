@@ -132,12 +132,15 @@ public class PainelCadastro extends JPanel{
 			else {
 				Jogador usuario = new Jogador(jtextUsuario.getText(), jtextEmail.getText(),String.valueOf(jpassSenha.getPassword()));
 				PersistenciaCadastro.Cadastrar(usuario);
-				setVisible(false);
-				tela.visibilidadeLogin(true);
-				tela.visibilidadeRecuperacao(false);
+				
 				jtextUsuario.setText("");
 				jtextEmail.setText("");
 				jpassSenha.setText("");
+				
+				setVisible(false);
+				tela.visibilidadeLogin(false);
+				tela.visibilidadeRecuperacao(false);
+				tela.visibilidadeMenu(true); // Exibe a tela inicial (PainelMenu)
 			}
 
 		}
